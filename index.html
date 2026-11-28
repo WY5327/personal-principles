@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FF8A00">
+  <meta name="description" content="PRINCIPLES — 把经验留下，让判断生长。个人原则与思想档案。">
+  <title>PRINCIPLES — 个人原则</title>
+  <link rel="icon" href="assets/principles.ico">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="assets/paper-v2/bodoni.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/orange-stack/source-han-sans-cn.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="paper-v2.css">
+  <link rel="stylesheet" href="orange-stack.css">
+  <link rel="stylesheet" href="principle-orbit.css">
+  <link rel="stylesheet" href="inner-refinements.css">
+  <link rel="stylesheet" href="product-finish.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="writing-studio.css">
+  <link rel="stylesheet" href="archive-tree.css">
+  <script src="assets/paper-v2/gsap.min.js" defer></script>
+  <script src="app.js" type="module"></script>
+</head>
+<body class="paper-app">
+  <svg class="paper-color-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><filter id="paper-color" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent=".65" offset="0"/><feFuncG type="gamma" amplitude="1" exponent=".65" offset="0"/><feFuncB type="gamma" amplitude="1" exponent=".65" offset="0"/></feComponentTransfer><feColorMatrix type="matrix" values=".988235 0 0 0 0 0 .937255 0 0 0 0 0 .909804 0 0 0 0 0 1 0"/></filter></defs></svg>
+  <div class="archive-grove" aria-hidden="true" inert>
+    <div class="archive-tree"></div>
+    <span class="wind-leaf" style="--x:16%;--y:18%;--size:46px;--duration:20s;--delay:-4s;--wind-x:-12vw;--wind-y:92vh;--flutter:4.8s"></span>
+    <span class="wind-leaf" style="--x:7%;--y:38%;--size:39px;--duration:26s;--delay:-18s;--wind-x:3vw;--wind-y:68vh;--flutter:5.6s"></span>
+    <span class="wind-leaf" style="--x:14%;--y:2%;--size:36px;--duration:23s;--delay:-10s;--wind-x:-9vw;--wind-y:110vh;--flutter:4.2s"></span>
+    <span class="wind-leaf" style="--x:40%;--y:-9%;--size:43px;--duration:28s;--delay:-23s;--wind-x:-35vw;--wind-y:112vh;--flutter:6.1s"></span>
+    <span class="wind-leaf" style="--x:96%;--y:34%;--size:40px;--duration:24s;--delay:-13s;--wind-x:-10vw;--wind-y:80vh;--flutter:4.7s"></span>
+    <span class="wind-leaf" style="--x:87%;--y:49%;--size:34px;--duration:30s;--delay:-7s;--wind-x:12vw;--wind-y:63vh;--flutter:5.3s"></span>
+    <span class="wind-leaf" style="--x:69%;--y:58%;--size:49px;--duration:27s;--delay:-25s;--wind-x:-5vw;--wind-y:54vh;--flutter:6.4s"></span>
+    <span class="wind-leaf" style="--x:35%;--y:45%;--size:40px;--duration:25s;--delay:-16s;--wind-x:-12vw;--wind-y:66vh;--flutter:4.5s"></span>
+    <span class="wind-leaf" style="--x:28%;--y:12%;--size:29px;--duration:31s;--delay:-29s;--wind-x:-22vw;--wind-y:100vh;--flutter:5.8s"></span>
+    <span class="wind-leaf" style="--x:79%;--y:-5%;--size:43px;--duration:29s;--delay:-20s;--wind-x:-32vw;--wind-y:110vh;--flutter:6.6s"></span>
+  </div>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="site-header">
+    <a class="wordmark" href="#/" aria-label="PRINCIPLES 首页">PRINCIPLES</a>
+    <nav aria-label="主导航">
+      <div class="nav-library">
+        <a href="#/index" class="index-link" aria-label="原则目录"><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6l2 2 2-2h6v15h-6l-2 2-2-2H4ZM12 7v15"/></svg><span class="nav-en">INDEX</span><span class="nav-cn">目录</span></a>
+        <button class="search-trigger" type="button" aria-label="搜索原则"><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span class="nav-en">SEARCH</span><span class="nav-cn">搜索</span><kbd class="key-hint" aria-hidden="true">Ctrl K</kbd></button>
+      </div>
+      <a href="#/write" class="add-link" aria-label="新增原则"><span class="add-symbol" aria-hidden="true">+</span><span>新增</span></a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <form method="dialog" class="search-top"><h2 id="search-title"><span class="search-display" lang="en">Search.</span><span>寻找一个想法。</span></h2><button aria-label="关闭搜索" class="close-search">关闭 <span>Esc</span></button></form>
+    <label class="search-input-wrap"><span class="sr-only">搜索原则</span><input id="search-input" type="search" placeholder="输入关键词，或一种生活场景…" autocomplete="off" aria-controls="search-results" aria-expanded="true" role="combobox"></label>
+    <div class="search-controls"><label>分类 <select id="search-category" aria-label="搜索分类"></select></label><label>标签 <select id="search-tag" aria-label="搜索标签"></select></label><label>排序 <select id="search-sort" aria-label="搜索排序"><option value="updated">最近修订</option><option value="created">创建时间</option><option value="title">标题</option></select></label></div>
+    <p class="search-feedback" id="search-feedback" aria-live="polite"></p>
+    <div id="search-results" role="listbox" aria-label="匹配原则"></div>
+    <div class="search-bottom"><span>↑ ↓ 选择　 Enter 阅读</span></div>
+  </dialog>
+  <dialog id="history-dialog" aria-labelledby="history-title"><form method="dialog"><h2 id="history-title">想法如何变化</h2><button class="text-button">关闭</button></form><p class="muted"></p><ol class="history-list"></ol></dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-title"><h2 id="delete-title">删除这条原则？</h2><p id="delete-name"></p><p>原则将从目录与搜索中移除。</p><p id="delete-error" role="alert"></p><div class="delete-actions"><form method="dialog"><button autofocus class="text-button">取消</button></form><button id="confirm-delete" class="solid-button">确认删除</button></div></dialog>
+</body>
+</html>

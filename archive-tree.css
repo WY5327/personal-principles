@@ -1,0 +1,66 @@
+.archive-grove {
+  display: none; position: fixed; inset: 0; z-index: 0; overflow: hidden;
+  pointer-events: none; user-select: none;
+  --wind-motion: none; --wind-turn: none; --tree-motion: none; --grove-play: running;
+}
+/* Wait for an inner page so the tree never flashes on the cover at startup. */
+body.paper-app:not(.paper-home):has(> main > :is(.page,.review-page)) .archive-grove {
+  display: block; --wind-motion: archive-leaf-flight; --wind-turn: archive-leaf-turn; --tree-motion: archive-tree-breathe;
+}
+body.paper-app:not(.paper-home) { isolation: isolate; }
+body.paper-app:not(.paper-home) main { position: relative; z-index: 1; }
+body.paper-app:not(.paper-home) .page .reading-head .delete-trigger:not(:hover) { background: var(--paper-orange); }
+/* Keep directory headings and filters legible over the engraving. */
+body:has(> main > .paper-index) .archive-tree { opacity: .18; }
+.archive-tree {
+  position: absolute; inset: -1.5% -1.5% -2.5% 0;
+  display: block; width: 101.5%; height: 104%; background: var(--paper-red);
+  mask: url('assets/archive-tree-engraving-mask.webp') right bottom / cover no-repeat;
+  mask-mode: luminance;
+  opacity: .86; transform-origin: 88% 100%;
+  animation: var(--tree-motion) 24s ease-in-out -7s infinite;
+  animation-play-state: var(--grove-play);
+}
+.wind-leaf {
+  position: absolute; left: var(--x); top: var(--y); width: var(--size); aspect-ratio: 1;
+  opacity: 0; animation: var(--wind-motion) var(--duration) linear var(--delay) infinite;
+  animation-play-state: var(--grove-play);
+}
+.wind-leaf::before {
+  content: ''; display: block; width: 100%; height: 100%; background: var(--paper-red);
+  mask: url('assets/archive-leaf-engraving-mask.webp') center / contain no-repeat;
+  mask-mode: luminance;
+  transform-origin: 50% 65%;
+  animation: var(--wind-turn) var(--flutter) ease-in-out var(--delay) infinite alternate;
+  animation-play-state: var(--grove-play);
+}
+@keyframes archive-tree-breathe {
+  0%, 100% { transform: translate3d(0,0,0) rotate(-.12deg) scale(1); }
+  48% { transform: translate3d(-3px,-6px,0) rotate(.18deg) scale(1.006); }
+}
+@keyframes archive-leaf-flight {
+  0% { opacity: 0; transform: translate3d(0,-16px,0) rotate(-18deg); }
+  9% { opacity: .78; }
+  25% { transform: translate3d(calc(var(--wind-x) * .2 + 34px),calc(var(--wind-y) * .22),0) rotate(14deg); }
+  48% { transform: translate3d(calc(var(--wind-x) * .49 - 30px),calc(var(--wind-y) * .47),0) rotate(-31deg); }
+  73% { transform: translate3d(calc(var(--wind-x) * .76 + 24px),calc(var(--wind-y) * .71),0) rotate(29deg); }
+  90% { opacity: .64; }
+  100% { opacity: 0; transform: translate3d(var(--wind-x),var(--wind-y),0) rotate(68deg); }
+}
+@keyframes archive-leaf-turn {
+  0% { transform: rotate(-27deg) rotateY(10deg); }
+  50% { transform: rotate(9deg) rotateY(95deg); }
+  100% { transform: rotate(33deg) rotateY(170deg); }
+}
+/* Let the background rest while a dialog or text input needs attention. */
+body:has(dialog[open], textarea:focus, input:focus) .archive-grove { --grove-play: paused; }
+@media(max-width:700px) {
+  .archive-grove { mask-image: linear-gradient(rgb(0 0 0 / .2), #000 280px); }
+  .archive-tree { inset: -1% -24% -2% -42%; width: 166%; height: 103%; opacity: .5; mask-position: 72% bottom; }
+  .wind-leaf:nth-of-type(n+5) { display: none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .archive-grove .archive-tree { animation: none; transform: none; }
+  .archive-grove .wind-leaf { display: none; animation: none; }
+  .archive-grove .wind-leaf::before { animation: none; }
+}
